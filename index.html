@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dành riêng cho em 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#fff4f8,#ffeaf3);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* ===== LOCK SCREEN ===== */
+#lockScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#fff4f8,#ffeaf3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.lockBox{
+  background:white;
+  padding:38px 25px;
+  border-radius:30px;
+  width:85%;
+  max-width:360px;
+  box-shadow:0 25px 60px rgba(255,105,180,0.25);
+  transition:0.3s;
+}
+
+.lockBox.shake{
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-6px);}
+  100%{transform:translateX(0);}
+}
+
+.lockBox h2{
+  color:#d63384;
+  margin-bottom:12px;
+}
+
+.lockBox p{
+  font-size:14px;
+  color:#888;
+  margin-bottom:18px;
+  line-height:1.5;
+}
+
+.lockBox input{
+  width:100%;
+  padding:13px;
+  border-radius:20px;
+  border:1px solid #ffd1e6;
+  margin-bottom:14px;
+  text-align:center;
+  font-size:16px;
+  outline:none;
+}
+
+.lockBox input:focus{
+  border-color:#ff6fa5;
+}
+
+.lockBox button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(145deg,#ff6fa5,#ff4d88);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.lockBox button:active{
+  transform:scale(0.97);
+}
+
+#error{
+  margin-top:10px;
+  font-size:13px;
+  color:#d63384;
+}
+
+/* ===== WEB CŨ ===== */
+
+h1{
+  padding:30px 15px 5px;
+  font-size:20px;
+  color:#d63384;
+  font-weight:600;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+  padding:25px;
+  max-width:1100px;
+  margin:auto;
+}
+
+@media(max-width:900px){
+  .container{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+.card{
+  perspective:1500px;
+  cursor:pointer;
+}
+
+.inner{
+  position:relative;
+  width:100%;
+  height:330px;
+  transition:transform 0.8s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+
+.card.open .inner{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:26px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  box-shadow:0 20px 45px rgba(255,105,180,0.18);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+
+.front{
+  background:linear-gradient(145deg,#ffd6e8,#ffc1dc);
+  color:#c2185b;
+  font-weight:600;
+  font-size:15px;
+}
+
+.back{
+  background:white;
+  transform:rotateY(180deg);
+}
+
+.back img{
+  width:100%;
+  height:65%;
+  object-fit:cover;
+  border-radius:22px;
+  margin-bottom:14px;
+  box-shadow:0 12px 30px rgba(255,105,180,0.25);
+}
+
+.message{
+  font-size:14px;
+  line-height:1.6;
+  color:#c2185b;
+  min-height:60px;
+}
+
+/* HEART */
+.heart{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lockBox" id="lockBox">
+    <h2>Chỉ em mới mở được 💗</h2>
+    <p>
+      Có hai ngày trong năm chị luôn nhớ.  
+      Nếu em cũng nhớ, ghép chúng lại.
+    </p>
+    <input type="password" id="passwordInput" placeholder="Nhập 8 con số">
+    <button onclick="checkPassword()">Mở ra</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<h1>Web này là cho em</h1>
+
+<div class="container" id="cards"></div>
+
+<audio id="music" loop>
+<source src="nhacnen.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* ===== PASSWORD ===== */
+function checkPassword(){
+  const input=document.getElementById("passwordInput").value.trim();
+  const box=document.getElementById("lockBox");
+
+  if(input==="05121009"){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("music").play();
+  }else{
+    document.getElementById("error").innerText=
+    "Hình như chưa đúng… nghĩ kỹ lại hai ngày của mình nhé 💗";
+    box.classList.add("shake");
+    setTimeout(()=>box.classList.remove("shake"),400);
+  }
+}
+
+document.getElementById("passwordInput").addEventListener("keypress",function(e){
+  if(e.key==="Enter"){checkPassword();}
+});
+
+/* ===== CARD CONTENT ===== */
+const titles=[
+"Điều chị nhận ra",
+"Sự lựa chọn",
+"Sự chắc chắn",
+"Điều em mang lại",
+"Cách chị thương em",
+"Một chút dịu dàng",
+"Điều chị trân trọng",
+"Lý do chị ở lại"
+];
+
+const messages=[
+"Chị từng nghĩ mình đủ mạnh để không cần ai. Nhưng khi có em, chị mới hiểu mình cũng cần được dịu lại.",
+"Giữa rất nhiều điều ngoài kia, chị vẫn chọn em. Không phải vì thiếu lựa chọn, mà vì em là lựa chọn chị muốn giữ.",
+"Chị yêu bằng sự rõ ràng, không phải thoáng qua. Và em là điều chị nghiêm túc.",
+"Ở cạnh em, chị chỉ muốn sống tốt hơn một chút — vì em xứng đáng với điều tử tế.",
+"Chị không ồn ào khi thương ai. Nhưng nếu đã thương, chị sẽ ở lại.",
+"Mỗi lần em mềm lại một chút, chị lại muốn che chở nhiều hơn một chút.",
+"Em là kiểu người khiến chị tự hào khi nhắc đến.",
+"Nếu có điều gì chị chắc chắn, thì đó là việc chị không muốn đánh mất em."
+];
+
+const container=document.getElementById("cards");
+
+for(let i=0;i<8;i++){
+container.innerHTML+=`
+<div class="card" onclick="openCard(this,${i})">
+<div class="inner">
+<div class="front">${titles[i]}</div>
+<div class="back">
+<img src="em${i+1}.jpg">
+<div class="message" id="msg${i}"></div>
+</div>
+</div>
+</div>`;
+}
+
+function openCard(card,index){
+card.classList.toggle("open");
+let text=messages[index];
+let target=document.getElementById("msg"+index);
+target.innerHTML="";
+let i=0;
+function typing(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,20);
+}}
+typing();
+}
+
+/* HEART */
+function createHeart(){
+const hearts=["💗","💖","💘"];
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerText=hearts[Math.floor(Math.random()*3)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+heart.style.fontSize=(18+Math.random()*15)+"px";
+document.body.appendChild(heart);
+}
+for(let i=0;i<18;i++){createHeart();}
+</script>
+
+</body>
+</html>
